@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="logo.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IncluMap</title>
+  <link rel="stylesheet" href="paginaa.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    /* Ocultar visualmente pero accesible para lectores de pantalla */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #005bbb;
+      color: white;
+      padding: 8px;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+    /* Tarjetas filtrado */
+    #info {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .tarjeta-accesibilidad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      border: 2px solid #005bbb;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tarjeta-accesibilidad:focus,
+    .tarjeta-accesibilidad:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      outline: 3px solid #0ff;
+    }
+    .tarjeta-accesibilidad span {
+      font-size: 2rem;
+    }
+    .tarjeta-accesibilidad p {
+      margin: 0;
+      font-weight: bold;
+      text-align: center;
+    }
+    .tarjeta-accesibilidad[aria-pressed="true"] {
+      border-color: #0ff;
+      background-color: #005bbb;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado con logo y navegación -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo del sitio" class="logo">
+      <h1>IncluMap</h1>
+    </div>
+    <button id="btn-accesible" aria-label="Activar modo accesible">Alto contraste</button>
+    <nav aria-label="Navegación principal">
+      <ul class="nav">
+        <li><a href="#mapa" accesskey="1">Mapa</a></li>
+        <li><a href="#info" accesskey="2">Información</a></li>
+        <li><a href="#contacto" accesskey="3">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sección principal -->
+  <main role="main">
+    <p class="intro">Explora lugares con accesibilidad para distintas discapacidades.</p>
+
+    <!-- Contenedor del mapa -->
+    <div id="mapa" role="region" aria-label="Mapa de lugares accesibles en Villa Allende y Córdoba" aria-describedby="mapaDesc"></div>
+    <p id="mapaDesc" class="sr-only">
+      Use Tab para navegar entre los puntos del mapa y Enter o Espacio para leer su descripción en voz alta.
+    </p>
+
+    <!-- Info accesible / filtros -->
+    <section id="info" aria-label="Filtros de accesibilidad">
+      <div class="tarjeta-accesibilidad" role="button" tabindex="0" data-accesibilidad="3" aria-label="3 accesibilidades completas" aria-pressed="false">
+        <span class="color-3">🔵</span>
+        <p>3 accesibilidades</p>
+      </div>
+      <div class="tarjeta-accesibilidad" role="button" tabindex="0" data-accesibilidad="2" aria-label="2 accesibilidades" aria-pressed="false">
+        <span class="color-2">🟢</span>
+        <p>2 accesibilidades</p>
+      </div>
+      <div class="tarjeta-accesibilidad" role="button" tabindex="0" data-accesibilidad="1" aria-label="1 accesibilidad" aria-pressed="false">
+        <span class="color-1">🟡</span>
+        <p>1 accesibilidad</p>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <form>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" aria-label="Nombre" required aria-required="true">
+
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" aria-label="Mensaje" required aria-required="true"></textarea>
+
+        <div id="formError" aria-live="polite" style="color:red;"></div>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer role="contentinfo">
+    <p>&copy; 2025 IncluMap | Todos los derechos reservados</p>
+    <p>Contacto: <a href="mailto:info@mapa-accesible.com">info@inclumap.com</a></p>
+    <div class="social">
+      <a href="#" aria-label="Facebook">Facebook</a> |
+      <a href="#" aria-label="X">X</a> |
+      <a href="#" aria-label="Instagram">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>

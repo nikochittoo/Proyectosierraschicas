@@ -1,0 +1,185 @@
+/* Estilos generales */
+html {
+  font-size: 16px; /* Base para rem */
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  background: #f9f9f9;
+  color: #222;
+}
+
+header {
+  background: #005bbb;
+  padding: 10px;
+}
+
+.nav {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.filtros-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.tarjeta-accesibilidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid #ccc;
+  width: 8rem;
+  cursor: default;
+  transition: transform 0.2s;
+  background-color: #f0f0f0;
+}
+
+.tarjeta-accesibilidad:hover,
+.tarjeta-accesibilidad:focus {
+  transform: scale(1.05);
+  border-color: #005bbb;
+  outline: none;
+}
+
+.tarjeta-accesibilidad span {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.nav a:focus,
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Mapa */
+#mapa {
+  height: 25rem;
+  width: 90%;
+  margin: 20px auto;
+  border: 0.2rem solid #005bbb;
+  border-radius: 0.5rem;
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 25rem;
+  margin: auto;
+}
+
+label {
+  margin-top: 0.625rem;
+  font-size: 1rem;
+}
+
+input, textarea, button {
+  padding: 0.625rem;
+  margin-top: 0.3125rem;
+  border-radius: 0.3125rem;
+  border: 0.0625rem solid #ccc;
+  font-size: 1rem;
+}
+
+button {
+  background: #005bbb;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.9375rem;
+}
+
+button:hover {
+  background: #004494;
+}
+
+/* Logo */
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: white;
+}
+
+.logo {
+  height: 3.125rem;
+  width: auto;
+}
+
+/* Texto introductorio */
+.intro {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-top: 0.625rem;
+}
+
+/* Footer */
+footer {
+  background: #005bbb;
+  color: white;
+  text-align: center;
+  padding: 0.9375rem;
+  margin-top: 1.875rem;
+}
+
+footer a {
+  color: #ffd700;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.social {
+  margin-top: 0.625rem;
+}
+
+/* Modo accesible / alto contraste */
+body.alto-contraste {
+  background-color: #000;
+  color: #fff;
+}
+
+header.alto-contraste {
+  background-color: #000;
+  color: #fff;
+}
+
+.nav.alto-contraste a {
+  color: #0ff;
+}
+
+#mapa.alto-contraste {
+  border: 0.2rem solid #0ff;
+}
+
+button.alto-contraste {
+  background-color: #0ff;
+  color: #000;
+  font-weight: bold;
+  border: 0.125rem solid #fff;
+}
+
+form.alto-contraste input,
+form.alto-contraste textarea {
+  background-color: #000;
+  color: #fff;
+  border: 0.125rem solid #0ff;
+}
